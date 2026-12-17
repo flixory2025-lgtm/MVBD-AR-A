@@ -612,4 +612,16 @@ function pvK(){const t=$('title').value.trim(),b=$('body').value,im=$('img').val
 $('pvK').innerHTML=`<small class="pl">Tasks list · ${e_(TN[$('team').value])}</small><div class="tkc"><b>${e_(t)||'Task title'}</b><br><small style="text-transform:none;letter-spacing:0">${e_((b||'Task details').slice(0,70))}</small></div><small class="pl">Task page</small><div class="tkd"><h2>${e_(t)||'Task title'}</h2>${/^https:/.test(im)?`<img src="${e_(im)}" alt="">`:''}<p class="mv">${e_(b)||'Task details'}</p></div>`}
 function addTask(){if(!$('title').value.trim())return alert('Enter a task title');run(D.collection('tasks').add({team:$('team').value,title:$('title').value.trim(),body:$('body').value,img:$('img').value.trim(),date:TD(),at:Date.now()}),'Task added successfully',()=>{$('title').value='';$('body').value='';$('img').value='';pvK()})}
 if(window.firebase)APP.auth().signInAnonymously().then(start).catch(fail);
-</script><script>document.querySelectorAll('[data-k]').forEach(p=>p.tagName=='path'&&p.setAttribute('d',I[p.dataset.k]))</script></body></html>
+</script><script>document.querySelectorAll('[data-k]').forEach(p=>p.tagName=='path'&&p.setAttribute('d',I[p.dataset.k]))</script><style>@media(min-width:900px){
+#nav.bot{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;top:0;bottom:0;left:0;right:auto;width:220px;max-width:none;margin:0;padding:24px 14px;border-radius:0;transform:none}
+#nav.bot .nv,#nav.bot .nv.on{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;width:100%;min-height:46px;padding:10px 14px;font-size:14px}
+#nav.bot .nt{display:inline!important;font-size:14px}
+body{max-width:none!important;margin:0!important;padding:0 32px 40px 252px!important}
+header,.stats,section{max-width:1100px;margin-left:auto!important;margin-right:auto!important}
+header{margin-top:0!important;border-radius:0!important}
+section.on:has(>.up){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+section>.fm,section>.up{min-width:0}
+section>.up{margin-top:0}
+#mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 16px;align-items:start}
+}</style><script>document.querySelectorAll('section').forEach(s=>{const u=s.querySelector(':scope>.up');if(!u)return;const f=document.createElement('div');f.className='fm';f.append(...[...s.childNodes].filter(n=>n!==u));s.prepend(f)})</script>
+<style>section .fm input,section .fm select,section .fm textarea,section .fm button{width:100%;margin:5px 0}</style></body></html>
