@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MVBD AR Control</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><style>
 :root{--bg:#07110b;--sf:#0e1c13;--sf2:#14271a;--ln:#1f3526;--tx:#eef6ef;--mu:#8fa596;--g:#b6f23a;--g2:#2f9e4f;--ink:#06160a;--rd:#ef4444;--am:#f59e0b;color-scheme:dark}
 [data-theme=light]{--bg:#f2f7f2;--sf:#ffffff;--sf2:#e6efe7;--ln:#d3e1d6;--tx:#0b2012;--mu:#546b5b;--g:#2f9e4f;--g2:#1f7a39;--ink:#ffffff;color-scheme:light}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;overflow-x:hidden}
@@ -480,7 +480,7 @@ addEventListener('pointerdown',e=>{const b=e.target.closest?.('.btn,.nv,.stat,.t
 .mc .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mc .gr div{background:var(--bg);box-shadow:var(--in);border-radius:12px;padding:8px 10px;min-width:0}
 .mc .gr .w{grid-column:1/-1}.mc small{display:block;opacity:.65;font-size:11px;margin-bottom:2px}.mc .gr span{font-size:13px;word-break:break-word}
 .hint{display:block;opacity:.6;font-size:11px;margin-top:-2px}
-</style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet"><style>
+</style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><style>
 h4.pvt{margin:16px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
 .brow{display:flex;gap:8px}.brow button{flex:1}
 #toast{left:16px!important;right:16px!important;top:auto!important;bottom:calc(98px + env(safe-area-inset-bottom,0px))!important;max-width:380px;display:flex;align-items:center;gap:12px;border-radius:18px!important;padding:12px 16px!important;font-weight:600;font-size:14px;animation:tin .32s cubic-bezier(.2,1.2,.4,1) both!important;border:1px solid transparent}
@@ -547,7 +547,7 @@ const say=t=>$('status').textContent=t;
 const fail=e=>{const m=/admin-restricted|operation-not-allowed/.test(e.code)?'Enable Anonymous sign-in: Firebase > Authentication > Sign-in method.':/permission-denied/.test(e.code)?'Publish the Firestore rules: Firebase > Firestore > Rules.':e.message;say('⚠ '+m);toast('Failed: '+m,false)};
 const run=(p,ok,done)=>{say('Saving…');p.then(()=>{say('✓ Saved');toast(ok||'Saved successfully',true);done&&done()}).catch(fail)};
 const need=id=>$(id).value||(alert('No member yet. A member must sign up on the site first.'),'');
-let UD={},filled=0;const DEFAV='https://i.postimg.cc/pTLzrXL8/39096.png',okU=x=>/^https?:\/\//i.test(x),TD=()=>new Date().toLocaleDateString('en-CA');
+let UD={},filled=0;const DEFAV='https://i.postimg.cc/pTLzrXL8/39096.png',okU=x=>/^https?:\/\//i.test(x),TD=()=>new Date(Date.now()+72e5).toLocaleDateString('en-CA');
 const fill=()=>{const d=UD[$('u1').value]||{};$('photo').value=d.photo||'';$('cover').value=d.cover||'';pvP()};
 function pvP(){const u=UD[$('u1').value]||{},ph=$('photo').value.trim(),cv=$('cover').value.trim(),b=$('pvP');b.innerHTML='<div class="cov"></div><img class="pav" alt=""><div class="pt"><b></b><small></small><p></p></div>';
 if(okU(cv))b.querySelector('.cov').style.background='url("'+encodeURI(cv)+'") center/cover no-repeat';
@@ -599,7 +599,8 @@ function start(){pvK();buildO();
 D.collection('adjust').doc('cfg_owners').onSnapshot(d=>{OWD=d.exists?(d.data().owners||{}):{};buildO()},fail);
 D.collection('adjust').onSnapshot(q=>{const L=q.docs.filter(d=>d.data().pts!=null).sort((a,b)=>(b.data().at||0)-(a.data().at||0)).slice(0,15);$('adl').replaceChildren(...L.map(d=>{const x=d.data(),u=UD[x.uid]||{},b=document.createElement('button');b.className='g';b.textContent=`Remove: ${u.name||'Member'} · ${x.date} · ${x.pts>0?'+':''}${x.pts}% · ${x.reason||''}`;b.onclick=()=>confirm('Remove this adjustment?')&&run(d.ref.delete(),'Adjustment removed');return b}))},fail);
 D.collection('adjust').doc('cfg_targets').onSnapshot(d=>{TGD=d.exists?(d.data().t||{}):{};drawT()},fail);D.collection('users').onSnapshot(u=>{for(const s of [$('u1'),$('u2')]){const v=s.value;s.replaceChildren(...u.docs.map(d=>new Option(d.data().name+' ('+d.data().pos+')',d.id)));if(v)s.value=v}UD=Object.fromEntries(u.docs.map(d=>[d.id,d.data()]));EM||drawM();if(!filled&&u.size){filled=1;fill()}pvP();pvA();$('nm').textContent=u.size;say('✓ Connected · '+u.size+' members')},fail);
-D.collection('tasks').onSnapshot(t=>($('nt').textContent=t.size,$('list').replaceChildren(...t.docs.map(d=>{const b=document.createElement('button');b.textContent='Delete: '+d.data().title;b.onclick=()=>confirm('Delete this task?')&&run(d.ref.delete(),'Task deleted');return b}))),fail)}
+D.collection('tasks').onSnapshot(t=>{TK=t.docs;drawK()},fail);let c=TD();setInterval(()=>{if(TD()!=c){c=TD();drawK()}},1000)}
+let TK=[];function drawK(){const L=TK.filter(d=>d.data().date==TD());$('nt').textContent=L.length;$('list').replaceChildren(...L.map(d=>{const b=document.createElement('button');b.textContent='Delete: '+d.data().title+' ('+(TN[d.data().team]||d.data().team)+')';b.onclick=()=>confirm('Delete this task?')&&run(d.ref.delete(),'Task deleted');return b}))}
 function setPhoto(){const id=need('u1');if(!id)return;const v=k=>$(k).value.trim();for(const k of ['photo','cover'])if(v(k)&&!okU(v(k)))return alert('Links must start with https://');run(D.collection('users').doc(id).update({photo:v('photo'),cover:v('cover')}),'Photos saved successfully')}
 const fD=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'}):'Date';
 function pvA(){const u=UD[$('u2').value]||{},n=$('pts').value===''?null:+$('pts').value,d=$('date').value,w=$('why').value.trim(),c=n==null||n>=0?'#4ade80':'#ff7b7b';
@@ -609,6 +610,6 @@ run(D.collection('adjust').doc(id+'_'+d+'_'+Date.now()).set({uid:id,date:d,pts:+
 const TN={all:'All teams',...TEAMN};
 function pvK(){const t=$('title').value.trim(),b=$('body').value,im=$('img').value.trim();
 $('pvK').innerHTML=`<small class="pl">Tasks list · ${e_(TN[$('team').value])}</small><div class="tkc"><b>${e_(t)||'Task title'}</b><br><small style="text-transform:none;letter-spacing:0">${e_((b||'Task details').slice(0,70))}</small></div><small class="pl">Task page</small><div class="tkd"><h2>${e_(t)||'Task title'}</h2>${/^https:/.test(im)?`<img src="${e_(im)}" alt="">`:''}<p class="mv">${e_(b)||'Task details'}</p></div>`}
-function addTask(){if(!$('title').value.trim())return alert('Enter a task title');run(D.collection('tasks').add({team:$('team').value,title:$('title').value.trim(),body:$('body').value,img:$('img').value.trim(),at:Date.now()}),'Task added successfully',()=>{$('title').value='';$('body').value='';$('img').value='';pvK()})}
+function addTask(){if(!$('title').value.trim())return alert('Enter a task title');run(D.collection('tasks').add({team:$('team').value,title:$('title').value.trim(),body:$('body').value,img:$('img').value.trim(),date:TD(),at:Date.now()}),'Task added successfully',()=>{$('title').value='';$('body').value='';$('img').value='';pvK()})}
 if(window.firebase)APP.auth().signInAnonymously().then(start).catch(fail);
 </script><script>document.querySelectorAll('[data-k]').forEach(p=>p.tagName=='path'&&p.setAttribute('d',I[p.dataset.k]))</script></body></html>
