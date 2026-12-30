@@ -642,7 +642,7 @@ const OPEN={};
 /* auto report mode */
 let AUTO=[],AM={};
 const per=id=>AM[id]||AUTO,isOn=id=>per(id).some(p=>!p.to);
-const autoIds=()=>[...Object.entries(UD).map(([id,u])=>[id,u.name+' ('+(ALLN[u.pos]||u.pos)+')']),...Object.keys(LEADN).filter(k=>OWD[k]&&OWD[k].name&&!Object.values(UD).some(u=>u.pos==k)).map(k=>[k,OWD[k].name+' ('+LEADN[k]+')'])].sort((a,b)=>a[1].localeCompare(b[1]));
+const autoIds=()=>Object.entries(UD).filter(([id,u])=>TEAMN[u.pos]).map(([id,u])=>[id,u.name+' ('+(TN[u.pos]||u.pos)+')']).sort((a,b)=>a[1].localeCompare(b[1]));
 function drawAuto(){$('autoList').replaceChildren(...autoIds().map(([id,name])=>{const b=document.createElement('button'),on=isOn(id);b.className=on?'':'g';b.textContent=name+' · '+(on?'AUTO':'MANUAL');b.onclick=()=>confirm(name+': switch to '+(on?'Manual':'Auto')+'?')&&setAuto([id],!on);return b}))}
 function setAuto(ids,on){const m={...AM},today=TD(),late=new Date().getHours()>=23,end=late?today:addD(today,-1);
 ids.forEach(id=>{if(isOn(id)==on)return;const p=per(id).map(x=>({...x})),o=p.find(x=>!x.to),last=p[p.length-1];
